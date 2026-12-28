@@ -1,45 +1,23 @@
-# ImmortalWRT AI Edition
+# Yet another ImmortalWRT build for Xiaomi RC01
 
-> 纯科技！零手工！敢承诺！
+(Yet another) clean ImmortalWRT build for Xiaomi RC01 (aka. the BE10000).
 
-# 高质量<免费>交流群
+Upstream: [`VIKINGYFY/immortalwrt`](https://github.com/VIKINGYFY/immortalwrt)
 
-[IPQ技术讨论群](https://qm.qq.com/q/v7nMhzB4oU)
+Target: `qualcommbe` / `ipq95xx` / `xiaomi_be10000`
 
-# 高质量<付费>中转站
+**It's running on my own hardware but not fully tested, use at your own risk.**
 
-[Krill-Code](https://www.krill-code.com/register?invite=959NHQCZGT)
+## Defaults
+- **LAN IP:** `10.1.1.1`
+- **Default Key for Wireless:** `12345678`
 
-# 本地编译器
-
-https://github.com/VIKINGYFY/OWRT-Tools.git
-
-# 自用修改版插件
-
-https://github.com/VIKINGYFY/packages.git
-
-# 分支说明
-
-owrt 为多平台通用，MTK、QCA、QCB带有满血PPE驱动。
-
-# 自用 ImmortalWRT
-
-部分源码取自以下项目：
-
-https://github.com/JiaY-shi/openwrt.git
-
-https://github.com/JuliusBairaktaris/openwrt-ppe-nss.git
-
-https://github.com/pbs05/ponwrt.git
-
-https://github.com/perceival/openwrt-flint3.git
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=vikingyfy%2Fimmortalwrt&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=vikingyfy/immortalwrt&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=vikingyfy/immortalwrt&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=vikingyfy/immortalwrt&type=date&legend=top-left" />
- </picture>
-</a>
+## Extra Packages
+- `dnsmasq-full`
+- `kmod-sfp`
+- `kmod-usb-storage`
+- `qca-ppe-qos`
+- `usteer`
+- `luci-app-sqm`
+- `luci-app-sfp-info`
+- `luci-app-xiaomi-controller`
