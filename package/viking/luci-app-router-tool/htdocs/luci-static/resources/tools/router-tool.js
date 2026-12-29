@@ -52,6 +52,12 @@ function sectionValues(config, sid, section = uci.sections(config).find(s => s['
 const routedConfigs = [ 'network', 'dhcp', 'firewall', 'router-tool' ];
 const wirelessConfigs = [ 'wireless', 'network', 'firewall' ];
 
+function loadedValues(configs, parent) {
+	const inherited = parent?._routerToolBefore;
+	return Object.fromEntries(configs.filter(config => inherited?.[config] || uci.state.values[config]).map(config =>
+		[ config, copy(inherited?.[config] ?? uci.state.values[config]) ]));
+}
+
 function values(configs) {
 	return Object.fromEntries(configs.filter(config => uci.state.values[config]).map(config =>
 		[ config, Object.fromEntries(uci.sections(config).map(section => {
@@ -667,7 +673,10 @@ return baseclass.extend({
 		let before;
 		const load = map.load.bind(map), save = map.save.bind(map);
 		map.load = function() {
-			return load().then(() => { before = values(wirelessConfigs); });
+			return load().then(() => {
+				before = loadedValues(wirelessConfigs, !before ? map.parent : null);
+				map._routerToolBefore = before;
+			});
 		};
 		map.save = function(cb, silent) {
 			return queueSave(() => save(async () => {
@@ -694,7 +703,8 @@ return baseclass.extend({
 		map.load = function() {
 			return load().then(async () => {
 				board = await L.resolveDefault(callBoardJSON(), {});
-				before = values(routedConfigs.concat('wireless'));
+				before = loadedValues(routedConfigs.concat('wireless'), !before ? map.parent : null);
+				map._routerToolBefore = before;
 				if (before['router-tool']?.main?.['.type'] != 'settings')
 					refuse(_('Mode switch refused: section type changed at') + ' router-tool.main');
 			});
