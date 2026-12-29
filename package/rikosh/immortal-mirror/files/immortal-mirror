@@ -1,0 +1,132 @@
+#!/bin/sh
+# Switch Mirrors for ImmortalWrt Repositories.
+
+REPO_FILE="/etc/apk/repositories.d/distfeeds.list"
+
+URL_OFFICIAL="https://downloads.immortalwrt.org"
+URL_KYARU="https://immortalwrt.kyarucloud.moe"
+URL_NJU="https://mirror.nju.edu.cn/immortalwrt"
+URL_PKU="https://mirrors.pku.edu.cn/immortalwrt"
+URL_SHANGHAITECH="https://mirrors.shanghaitech.edu.cn/immortalwrt"
+URL_ZJU="https://mirrors.zju.edu.cn/immortalwrt"
+
+ALL_URLS="$URL_OFFICIAL $URL_KYARU $URL_NJU $URL_PKU $URL_SHANGHAITECH $URL_ZJU"
+
+usage() {
+	cat <<EOF
+Usage: immortal-mirror [command|mirror] [--update]
+
+Mirrors:
+  official      $URL_OFFICIAL (Official)
+  kyaru         $URL_KYARU (Anycast / Cloudflare)
+  nju           $URL_NJU (Nanjing, CN - NJU.LUG)
+  pku           $URL_PKU (Beijing, CN - PKUOSC)
+  shanghaitech  $URL_SHANGHAITECH (Shanghai, CN - GeekPie)
+  zju           $URL_ZJU (Zhejiang, CN - ZJUSCT)
+
+Commands:
+  status        Show current mirror URL(s)
+  list          List available mirrors
+  (no args)     Interactive menu
+EOF
+}
+
+resolve_url() {
+	case "$1" in
+		1|official)     echo "$URL_OFFICIAL" ;;
+		2|kyaru)        echo "$URL_KYARU" ;;
+		3|nju)          echo "$URL_NJU" ;;
+		4|pku)          echo "$URL_PKU" ;;
+		5|shanghaitech) echo "$URL_SHANGHAITECH" ;;
+		6|zju)          echo "$URL_ZJU" ;;
+		*)              return 1 ;;
+	esac
+}
+
+check_file() {
+	if [ ! -f "$REPO_FILE" ]; then
+		echo "Error: $REPO_FILE not found." >&2
+		exit 1
+	fi
+}
+
+show_status() {
+	check_file
+	echo "Current entries in $REPO_FILE:"
+	cat "$REPO_FILE"
+}
+
+switch_mirror() {
+	target_url="$1"
+	do_update="$2"
+	check_file
+
+	cp -f "$REPO_FILE" "${REPO_FILE}.bak" || exit 1
+
+	tmp_file="$(mktemp)"
+	cp -f "$REPO_FILE" "$tmp_file"
+
+	for old_url in $ALL_URLS; do
+		sed -i "s|$old_url|$target_url|g" "$tmp_file"
+	done
+
+	mv -f "$tmp_file" "$REPO_FILE"
+	echo "Switched mirror to: $target_url"
+	echo "Backup saved to:    ${REPO_FILE}.bak"
+
+	if [ "$do_update" = "1" ]; then
+		apk update
+	else
+		echo "Run 'apk update' to refresh package indexes."
+	fi
+}
+
+do_update=0
+choice=""
+
+for arg in "$@"; do
+	case "$arg" in
+		-u|--update)
+			do_update=1
+			;;
+		-h|--help|help)
+			usage
+			exit 0
+			;;
+		list)
+			usage
+			exit 0
+			;;
+		status)
+			show_status
+			exit 0
+			;;
+		*)
+			choice="$arg"
+			;;
+	esac
+done
+
+if [ -z "$choice" ]; then
+	echo "Select ImmortalWrt apk mirror:"
+	echo "  1) official      - $URL_OFFICIAL (Official)"
+	echo "  2) kyaru         - $URL_KYARU (Anycast / Cloudflare)"
+	echo "  3) nju           - $URL_NJU (Nanjing, CN - NJU.LUG)"
+	echo "  4) pku           - $URL_PKU (Beijing, CN - PKUOSC)"
+	echo "  5) shanghaitech  - $URL_SHANGHAITECH (Shanghai, CN - GeekPie)"
+	echo "  6) zju           - $URL_ZJU (Zhejiang, CN - ZJUSCT)"
+	echo "  0) cancel"
+	printf "Choice [0-6]: "
+	read -r choice
+	case "$choice" in
+		0|"") echo "Cancelled."; exit 0 ;;
+	esac
+fi
+
+target_url="$(resolve_url "$choice")" || {
+	echo "Unknown mirror: $choice" >&2
+	usage >&2
+	exit 1
+}
+
+switch_mirror "$target_url" "$do_update"
