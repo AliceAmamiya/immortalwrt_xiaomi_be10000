@@ -246,7 +246,7 @@
 };
 
 &qca8084_port1 {
-	label = "lan1";
+	label = "eth0";
 	nvmem-cells = <&macaddr_art_6 0>;
 	nvmem-cell-names = "mac-address";
 };
@@ -268,7 +268,7 @@
 };
 
 &qca8084_port2 {
-	label = "lan2";
+	label = "eth1";
 	nvmem-cells = <&macaddr_art_6 0>;
 	nvmem-cell-names = "mac-address";
 };
@@ -290,7 +290,7 @@
 };
 
 &qca8084_port3 {
-	label = "lan3";
+	label = "eth2";
 	nvmem-cells = <&macaddr_art_6 0>;
 	nvmem-cell-names = "mac-address";
 };
@@ -312,7 +312,7 @@
 };
 
 &qca8084_port4 {
-	label = "lan4";
+	label = "eth3";
 	nvmem-cells = <&macaddr_art_6 0>;
 	nvmem-cell-names = "mac-address";
 };
@@ -337,7 +337,7 @@
 	ethernet-ports {
 		ppe_port5: port@5 {
 			reg = <5>;
-			label = "wan";
+			label = "eth10g";
 			nvmem-cells = <&macaddr_art_0 0>;
 			nvmem-cell-names = "mac-address";
 			phy-mode = "usxgmii";

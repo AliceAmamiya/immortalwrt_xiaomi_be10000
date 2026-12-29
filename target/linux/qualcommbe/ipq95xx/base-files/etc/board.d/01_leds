@@ -14,10 +14,10 @@ arista,c-460)
 xiaomi,be10000|\
 xiaomi,be10000-es)
 	ucidef_set_led_netdev "sfp" "SFP+ port" "green:sfp" "sfp" "link tx rx"
-	ucidef_set_led_netdev "lan1-port" "LAN1 port" "90000.mdio-1:01:green:lan-1" "lan1" "link_10 link_100 link_1000 link_2500 tx rx"
-	ucidef_set_led_netdev "lan2-port" "LAN2 port" "90000.mdio-1:02:green:lan-2" "lan2" "link_10 link_100 link_1000 link_2500 tx rx"
-	ucidef_set_led_netdev "lan3-port" "LAN3 port" "90000.mdio-1:03:green:lan-3" "lan3" "link_10 link_100 link_1000 link_2500 tx rx"
-	ucidef_set_led_netdev "lan4-port" "LAN4 port" "90000.mdio-1:04:green:lan-4" "lan4" "link_10 link_100 link_1000 link_2500 tx rx"
+	ucidef_set_led_netdev "eth0-port" "ETH0 port" "90000.mdio-1:01:green:lan-1" "eth0" "link_10 link_100 link_1000 link_2500 tx rx"
+	ucidef_set_led_netdev "eth1-port" "ETH1 port" "90000.mdio-1:02:green:lan-2" "eth1" "link_10 link_100 link_1000 link_2500 tx rx"
+	ucidef_set_led_netdev "eth2-port" "ETH2 port" "90000.mdio-1:03:green:lan-3" "eth2" "link_10 link_100 link_1000 link_2500 tx rx"
+	ucidef_set_led_netdev "eth3-port" "ETH3 port" "90000.mdio-1:04:green:lan-4" "eth3" "link_10 link_100 link_1000 link_2500 tx rx"
 	;;
 xiaomi,be7000|\
 xiaomi,be7000-es)
