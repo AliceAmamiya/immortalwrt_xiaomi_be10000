@@ -31,8 +31,10 @@ Kernel built with `CONFIG_KERNEL_DEBUG_INFO_BTF=y`, which enables BTF modules, B
 
 > **Note:** Enabling BTF changes the kernel vermagic, so `kmod-*` packages from the official ImmortalWrt feed will **not** match this firmware. Only userspace packages can be installed from official feeds or mirrors.
 
+### 10GbE / PPE EEE Patch
+PHY-side Energy Efficient Ethernet (EEE) advertisements are disabled on Qualcomm PPE ports (`phy_disable_eee()`) since the PPE MAC does not implement LPI. This should prevent 2.5G downshift and periodic TX stalls on `eth10g` (`AQR113C`) with my M4 Mac mini with `AQC113`.
+
 ### Full Cone NAT
 Full Cone NAT support with `fullconenat-sonic`, enable it on the `wan` zone in Network - Firewall
-
 ### Mirror Switch Script
 Switch the ImmortalWrt feed mirror with `immortal-mirror` over SSH (see `immortal-mirror list`).

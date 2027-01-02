@@ -1,0 +1,30 @@
+From: Riko Shen <rshen@ririko.moe>
+Date: Sat, 02 Jan 2027 12:10:00 +0800
+Subject: [PATCH] net: ethernet: qualcomm: ppe: disable PHY EEE without MAC LPI support
+
+The Qualcomm PPE MAC driver does not implement LPI/EEE callbacks
+(.mac_enable_tx_lpi / .mac_disable_tx_lpi). Without MAC LPI ops, phylink
+leaves the attached PHY's default EEE advertisements enabled. On Aquantia
+AQR113C (e.g., Xiaomi BE10000 eth10g), advertising line-side EEE to an
+EEE-capable peer such as an AQC113 causes 2.5G downshift and periodic
+~3.38s TX stalls.
+
+Explicitly call phy_disable_eee() after phylink_of_phy_connect() so
+phylib clears MDIO_AN_EEE_ADV / MDIO_AN_EEE_ADV2 during autonegotiation
+and across PHY resets.
+
+--- a/drivers/net/ethernet/qualcomm/ppe/ppe_port.c
++++ b/drivers/net/ethernet/qualcomm/ppe/ppe_port.c
+@@ -1303,6 +1303,12 @@ int ppe_port_phylink_setup(struct ppe_po
+ 		goto err_free_phylink;
+ 	}
+ 
++	/* PPE MAC does not implement LPI/EEE; suppress PHY EEE advertisement
++	 * so peers do not negotiate unsupported line-side EEE.
++	 */
++	if (netdev->phydev)
++		phy_disable_eee(netdev->phydev);
++
+ 	return 0;
+ 
+ err_free_phylink:
